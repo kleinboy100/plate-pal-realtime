@@ -21,6 +21,7 @@ export type Database = {
           impact_score: number
           restaurant_id: string | null
         }
+        ComputedFields: never
         Insert: {
           event_date: string
           id?: string
@@ -62,6 +63,7 @@ export type Database = {
           restaurant_id: string | null
           unit: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           current_stock?: number | null
@@ -112,6 +114,7 @@ export type Database = {
           restaurant_id: string | null
           unit: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -158,6 +161,7 @@ export type Database = {
           quantity_per_meal: number
           unit: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -188,6 +192,7 @@ export type Database = {
           price: number
           restaurant_id: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -237,6 +242,7 @@ export type Database = {
           sender_id: string
           sender_type: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -274,6 +280,7 @@ export type Database = {
           price: number
           quantity: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           item_name: string
@@ -336,6 +343,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           delivered_at?: string | null
@@ -421,6 +429,7 @@ export type Database = {
           yoco_checkout_id: string | null
           yoco_payment_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -456,6 +465,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           created_at?: string
@@ -486,6 +496,7 @@ export type Database = {
           restaurant_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -511,6 +522,7 @@ export type Database = {
           yoco_public_key: string | null
           yoco_secret_key: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -552,6 +564,7 @@ export type Database = {
           restaurant_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -605,6 +618,7 @@ export type Database = {
           rating: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           average_prep_time?: number | null
@@ -659,6 +673,7 @@ export type Database = {
           restaurant_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           comment?: string | null
           created_at?: string
@@ -709,6 +724,7 @@ export type Database = {
           restaurant_id: string | null
           sale_date: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           item_name: string
@@ -751,6 +767,7 @@ export type Database = {
           min_stock: number | null
           restaurant_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           current_stock?: number | null
@@ -800,6 +817,7 @@ export type Database = {
           restaurant_id: string | null
           transaction_type: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -861,6 +879,7 @@ export type Database = {
           rating: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           accepts_online_payment?: never
           address?: string | null
@@ -909,6 +928,7 @@ export type Database = {
           rating: number | null
           restaurant_id: string | null
         }
+        ComputedFields: never
         Insert: {
           comment?: string | null
           created_at?: string | null
@@ -967,13 +987,22 @@ export type Database = {
         Returns: string
       }
       driver_restaurant_id: { Args: { p_user: string }; Returns: string }
-      is_any_restaurant_owner: { Args: never; Returns: boolean }
-      is_restaurant_driver: { Args: never; Returns: boolean }
+      is_any_restaurant_owner: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      is_restaurant_driver: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       is_restaurant_owner: {
         Args: { p_restaurant_id: string }
         Returns: boolean
       }
-      is_restaurant_staff: { Args: never; Returns: boolean }
+      is_restaurant_staff: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       is_staff_of: { Args: { p_restaurant_id: string }; Returns: boolean }
       mark_order_delivered: { Args: { p_order_id: string }; Returns: boolean }
       owner_has_payment_keys: {
