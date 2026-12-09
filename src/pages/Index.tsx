@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, Wrench } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { KFCMenuItem } from '@/components/KFCMenuItem';
 
@@ -127,23 +127,6 @@ export default function Index() {
         onAccept={handleAcceptPrivacy}
         onDecline={handleDeclinePrivacy}
       />
-
-      {/* Planned maintenance notice */}
-      <div
-        role="status"
-        aria-live="polite"
-        className="border-b bg-secondary text-secondary-foreground px-4 py-3 animate-slide-down"
-      >
-        <div className="container mx-auto flex items-start justify-center gap-3 text-center">
-          <Wrench className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
-          <div>
-            <p className="font-semibold">We’re upgrading for a better experience</p>
-            <p className="text-sm">
-              Call to order: <a href="tel:+27714596248" aria-label="Call the restaurant at 071 459 6248" className="font-semibold underline underline-offset-2">071 459 6248</a>. Sorry for the inconvenience — exciting things are coming soon.
-            </p>
-          </div>
-        </div>
-      </div>
 
       {/* Hero Section with Slideshow */}
       <section className="relative h-[200px] md:h-[260px] overflow-hidden bg-[hsl(220,70%,40%)]">
