@@ -1,24 +1,11 @@
-# Weekly Manual Stock Recording Sheet (PDF)
+# Restore the home status section and switch to on-arrival payment
 
-Agent integrations (MCP) are already live on this app (server "Nosty's Fresh Fast Food" with `whoami`, `list_menu`, `list_my_orders`, `get_my_order`), so no work is needed there. This plan covers the new request: a printable weekly stock sheet.
+## User-facing changes
+- Restore the previous home-page strip with live “We’re open” status and the Proudly South African logo.
+- Replace online payment with Cash and Card (swipe/tap); both use the same confirmation flow and are paid at delivery or collection.
+- Remove the Yoco setup panel and update customer-facing payment descriptions to match the paused online payments.
 
-## What you get
-
-A downloadable A4 landscape PDF, one page per week, for writing stock counts by hand each day.
-
-Layout per page:
-- Header: Nosty's Fresh Fast Food, "Weekly Stock Record", blank lines for Week starting / Recorded by / Store.
-- One row per ingredient (all 30 currently in the system: Atchar, Bacon, Boere Wors, Bread, Burger, Cheese, Cheesy Russian, Chicken Russian, Chicken Stripes, Chips, Club Stake, Curry Fish, Egg, Fish Fillet, Frankfurter, Ham, Lettuce, Liver, Magwenya, Mince, Nosty Sauce, Onion, Polony, Rib Burger, Russian, Secret Sauce, Special Garlic, Tomato, Unico Russian, Vienna).
-- Columns: Ingredient | Unit | Opening | Mon | Tue | Wed | Thu | Fri | Sat | Sun | Closing | Notes — all daily cells blank for handwriting.
-- Alternating row shading, red header band matching the brand, footer with page number and a signature line.
-- A second page with blank ruled rows for ingredients not on the list (new stock items).
-
-## How it's built
-
-Generated once with Python + reportlab, ingredient names pulled from the `ingredient_stock` table, saved to `/mnt/documents/` as a PDF you can download and print each week. Each page is rendered to an image and visually checked for clipped columns or overflow before delivery.
-
-No app code changes.
-
-## Optional (say the word)
-
-Add a "Download stock sheet" button in the dashboard Stock tab that generates the same sheet in-browser from the live ingredient list, so it always matches current ingredients.
+## Technical details
+- Reuse the public, session-free restaurant-status hook and the existing cash confirmation function; do not add a Yoco checkout path or database migration.
+- Update the payment selector, order confirmation and payment labels, dashboard settings, and relevant About/Privacy copy.
+- Add a focused test confirming both on-arrival choices share the existing confirmation action.

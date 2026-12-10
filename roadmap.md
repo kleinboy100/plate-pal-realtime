@@ -5,3 +5,10 @@
 - [x] Verify automatic recovery and customer checkout availability (six tests passed; live customer cart recovered and enabled checkout, without submitting a real order).
 - [x] Isolate public status reads from customer session failures; reproduced before, verified open afterwards, network retry recovery and real-meal collection checkout availability (no order submitted); ten tests passed.
 - [x] Check installed-app updates on reopening, reconnect and visible polling; deployed installed-app update delivery requires publishing.
+
+# Restore home status and on-arrival payment choices
+
+- [ ] Restore the home-page open-status/Proudly South African section.
+- [ ] Replace online checkout with cash or card (swipe/tap), using the existing cash confirmation flow.
+- [ ] Remove the Yoco setup panel and update customer-facing payment wording.
+- [ ] Verify the payment rule, home section, and preview.
