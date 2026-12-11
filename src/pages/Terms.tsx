@@ -38,8 +38,9 @@ export default function Terms() {
           <p className="text-muted-foreground leading-relaxed">
             All prices are in South African Rand. Your order summary itemises the meals total, the
             delivery fee and the total due before you pay. Delivery fees depend on your delivery
-            address and distance. Card payments are processed by our payment provider; we do not
-            store your card details. Cash on delivery is paid directly to the driver.
+            address and distance. After the kitchen confirms your order, pay by cash or by card
+            (swipe/tap) directly when your delivery arrives or when you collect it. This app does not
+            collect or store your card details.
           </p>
         </section>
 

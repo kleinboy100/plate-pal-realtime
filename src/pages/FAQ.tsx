@@ -15,7 +15,7 @@ const faqs = [
   },
   {
     q: 'How do I pay?',
-    a: 'After the kitchen confirms your order you can pay securely by card, or select cash on delivery and pay the driver. We never take payment before the kitchen has accepted your order.',
+    a: 'After the kitchen confirms your order, choose Cash or Card (swipe/tap) and pay when your delivery arrives or when you collect it. We never take payment before the kitchen has accepted your order.',
   },
   {
     q: 'Why must the restaurant confirm my order first?',

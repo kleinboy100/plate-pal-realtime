@@ -92,7 +92,7 @@ export default function Privacy() {
           </ul>
 
           <h2 className="font-semibold text-xl mt-6">Third-Party Services</h2>
-          <p>We use OpenStreetMap and Nominatim for address lookup and route estimates, Yoco for card payments, and Google AdSense for advertising. Information handled by these providers is held in accordance with their own privacy policies.</p>
+          <p>We use OpenStreetMap and Nominatim for address lookup and route estimates, and Google AdSense for advertising. Information handled by these providers is held in accordance with their own privacy policies.</p>
 
 
           <h2 className="font-semibold text-xl mt-6">Children's Privacy</h2>

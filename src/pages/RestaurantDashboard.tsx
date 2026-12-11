@@ -6,7 +6,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { RestaurantOrderCard } from '@/components/RestaurantOrderCard';
-import { YocoSettings } from '@/components/YocoSettings';
 import { MenuManager } from '@/components/MenuManager';
 import { OperatingHoursSettings } from '@/components/OperatingHoursSettings';
 import { StaffManager } from '@/components/StaffManager';
@@ -368,10 +367,6 @@ export default function RestaurantDashboard() {
                       <div>
                         <h2 className="font-semibold text-lg mb-4">Operating Hours</h2>
                         <OperatingHoursSettings restaurantId={selectedRestaurant} />
-                      </div>
-                      <div>
-                        <h2 className="font-semibold text-lg mb-4">Payment Settings</h2>
-                        <YocoSettings restaurantId={selectedRestaurant} />
                       </div>
                       <div>
                         <h2 className="font-semibold text-lg mb-4">Staff Management</h2>

@@ -46,8 +46,8 @@ export default function About() {
         <p className="text-muted-foreground mb-4 leading-relaxed">
           Browse the menu, add what you want to your cart and choose delivery or collection. Every
           order is reviewed and confirmed by our kitchen before you pay, so you are never charged for
-          something we cannot make. Once confirmed you can pay by card through our secure checkout or
-          choose cash on delivery. From there you can follow the order live: accepted, being prepared,
+          something we cannot make. Once confirmed, choose Cash or Card (swipe/tap) and pay when your
+          delivery arrives or when you collect it. From there you can follow the order live: accepted, being prepared,
           out for delivery, and delivered. You can also chat directly with the kitchen or your driver
           inside the order screen if you need to add directions or change something.
         </p>
