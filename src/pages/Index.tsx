@@ -146,9 +146,8 @@ export default function Index() {
             "absolute inset-0 pointer-events-none",
             isOpen ? "bg-black/30" : "bg-black/55"
           )} />
-          <div className="container mx-auto flex items-center justify-between gap-2 relative">
-            <div className="flex-1" />
-            <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-black/40 backdrop-blur-sm text-white">
+          <div className="container mx-auto relative grid grid-cols-2 items-center gap-x-3 gap-y-2 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+            <div className="col-span-2 col-start-1 row-start-1 flex items-center justify-center gap-2 px-3 py-1 rounded-full bg-black/40 backdrop-blur-sm text-white sm:col-span-1 sm:col-start-2">
               <div className={cn(
                 "w-2 h-2 rounded-full animate-pulse",
                 isOpen ? "bg-success" : "bg-muted-foreground"
@@ -158,7 +157,10 @@ export default function Index() {
                 {unavailable ? 'Checking store connection…' : isOpen ? "We're open" : "Closed for orders"}
               </span>
             </div>
-            <div className="flex-1 flex justify-end">
+            <div className="col-start-1 row-start-2 min-w-0 break-words text-xs leading-tight text-white sm:col-start-1 sm:row-start-1">
+              Powered By Mozk Solutions (pty) ltd
+            </div>
+            <div className="col-start-2 row-start-2 flex justify-end sm:col-start-3 sm:row-start-1">
               <img
                 src={proudlySaLogo}
                 alt="Proudly South African"

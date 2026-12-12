@@ -12,3 +12,7 @@
 - [x] Replace online checkout with cash or card (swipe/tap), using the existing cash confirmation flow.
 - [x] Remove the Yoco setup panel and update customer-facing payment wording.
 - [x] Verify both payment choices share the confirmation request; preview rebuild passed and home status/logo rendered.
+
+# Add Mozk credit to homepage status strip
+
+- [x] Show the requested Mozk Solutions credit opposite the Proudly South African logo; stack it cleanly on mobile.
