@@ -8,7 +8,7 @@
 
 # Restore home status and on-arrival payment choices
 
-- [ ] Restore the home-page open-status/Proudly South African section.
-- [ ] Replace online checkout with cash or card (swipe/tap), using the existing cash confirmation flow.
-- [ ] Remove the Yoco setup panel and update customer-facing payment wording.
-- [ ] Verify the payment rule, home section, and preview.
+- [x] Restore the home-page open-status/Proudly South African section.
+- [x] Replace online checkout with cash or card (swipe/tap), using the existing cash confirmation flow.
+- [x] Remove the Yoco setup panel and update customer-facing payment wording.
+- [x] Verify both payment choices share the confirmation request; preview rebuild passed and home status/logo rendered.

@@ -14,6 +14,7 @@ import { playNotification } from '@/lib/notificationSound';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
+import { getOnArrivalPaymentConfirmationRequest, type OnArrivalPaymentChoice } from '@/lib/onArrivalPayment';
 
 export default function OrderDetail() {
   const { id } = useParams();
@@ -24,143 +25,11 @@ export default function OrderDetail() {
   const [items, setItems] = useState<any[]>([]);
   const [hasReviewed, setHasReviewed] = useState(false);
   const [showReviewForm, setShowReviewForm] = useState(false);
-  const [paymentMethod, setPaymentMethod] = useState<string>('cash');
-  const [onlinePaymentAvailable, setOnlinePaymentAvailable] = useState(false);
-  const [checkingPayment, setCheckingPayment] = useState(true);
+  const [paymentMethod, setPaymentMethod] = useState<OnArrivalPaymentChoice>('cash');
   const [confirmingPayment, setConfirmingPayment] = useState(false);
-  const [awaitingPaymentConfirmation, setAwaitingPaymentConfirmation] = useState(false);
   const { permission, requestPermission, showNotification, supported } = usePushNotifications();
   const previousStatus = useRef<string | null>(null);
-  const toastShownRef = useRef(false);
   const soundKey = `customer-${user?.id ?? 'anon'}`;
-
-  // Handle payment return messages
-  useEffect(() => {
-    if (toastShownRef.current) return;
-    
-    const paymentStatus = searchParams.get('payment');
-    if (paymentStatus === 'success') {
-      toastShownRef.current = true;
-      setAwaitingPaymentConfirmation(true);
-      
-      // Immediately refetch order to get latest payment status
-      const refetchOrder = async () => {
-        const { data } = await supabase
-          .from('orders')
-          .select('*, restaurants(name, address, latitude, longitude)')
-          .eq('id', id)
-          .single();
-        
-        if (data) {
-          setOrder(data);
-          if (data.payment_confirmed) {
-            setAwaitingPaymentConfirmation(false);
-            toast({
-              title: "Payment confirmed! ✓",
-              description: "Your payment has been processed successfully."
-            });
-          } else {
-            // Fallback: actively verify checkout status (useful when webhook delivery/signature is not working in test)
-            try {
-              await supabase.functions.invoke('verify-yoco-checkout', {
-                body: { orderId: id }
-              });
-
-              const { data: refreshed } = await supabase
-                .from('orders')
-                .select('*, restaurants(name, address, latitude, longitude)')
-                .eq('id', id)
-                .single();
-
-              if (refreshed) {
-                setOrder(refreshed);
-                if (refreshed.payment_confirmed) {
-                  setAwaitingPaymentConfirmation(false);
-                  toast({
-                    title: "Payment confirmed! ✓",
-                    description: "Your payment has been processed successfully."
-                  });
-                  return;
-                }
-              }
-            } catch {
-              // ignore; polling fallback below will still run
-            }
-
-            toast({
-              title: "Payment submitted!",
-              description: "Waiting for confirmation..."
-            });
-          }
-        }
-      };
-      
-      refetchOrder();
-    } else if (paymentStatus === 'cancelled') {
-      toastShownRef.current = true;
-      toast({
-        title: "Payment cancelled",
-        description: "You can try again or choose cash on delivery.",
-        variant: "destructive"
-      });
-    } else if (paymentStatus === 'failed') {
-      toastShownRef.current = true;
-      toast({
-        title: "Payment failed",
-        description: "Please try again or choose a different payment method.",
-        variant: "destructive"
-      });
-    }
-  }, [searchParams, toast, id]);
-
-  // Poll for payment confirmation when awaiting
-  useEffect(() => {
-    if (!awaitingPaymentConfirmation || !id) return;
-    
-    // If already confirmed via realtime, stop polling
-    if (order?.payment_confirmed) {
-      setAwaitingPaymentConfirmation(false);
-      toast({
-        title: "Payment confirmed! ✓",
-        description: "Your payment has been processed successfully."
-      });
-      return;
-    }
-    
-    // Poll every 2 seconds for payment confirmation
-    const pollInterval = setInterval(async () => {
-      const { data } = await supabase
-        .from('orders')
-        .select('payment_confirmed, payment_method')
-        .eq('id', id)
-        .single();
-      
-      if (data?.payment_confirmed) {
-        setOrder((prev: any) => ({ ...prev, payment_confirmed: true, payment_method: data.payment_method }));
-        setAwaitingPaymentConfirmation(false);
-        toast({
-          title: "Payment confirmed! ✓",
-          description: "Your payment has been processed successfully."
-        });
-        clearInterval(pollInterval);
-      }
-    }, 2000);
-    
-    // Stop polling after 60 seconds
-    const timeout = setTimeout(() => {
-      clearInterval(pollInterval);
-      setAwaitingPaymentConfirmation(false);
-      toast({
-        title: "Still waiting for payment confirmation",
-        description: "If you were charged, it may take a moment to reflect. Please refresh this page in a few seconds."
-      });
-    }, 60000);
-    
-    return () => {
-      clearInterval(pollInterval);
-      clearTimeout(timeout);
-    };
-  }, [awaitingPaymentConfirmation, id, order?.payment_confirmed, toast]);
 
   useEffect(() => {
     if (id) {
@@ -209,13 +78,6 @@ export default function OrderDetail() {
     }
   }, [id, showNotification, soundKey]);
 
-  // Check online payment availability when order loads
-  useEffect(() => {
-    if (order?.restaurant_id) {
-      checkOnlinePayment();
-    }
-  }, [order?.restaurant_id]);
-
   const fetchOrder = async () => {
     const [orderRes, itemsRes] = await Promise.all([
       supabase.from('orders').select('*, restaurants(name, address, latitude, longitude)').eq('id', id).maybeSingle(),
@@ -225,22 +87,6 @@ export default function OrderDetail() {
     setItems(itemsRes.data || []);
     if (orderRes.data) {
       previousStatus.current = orderRes.data.status;
-      setPaymentMethod(orderRes.data.payment_method || 'cash');
-    }
-  };
-
-  const checkOnlinePayment = async () => {
-    if (!order?.restaurant_id) return;
-    
-    setCheckingPayment(true);
-    try {
-      const { data: hasPayment } = await supabase
-        .rpc('restaurant_has_online_payment', { p_restaurant_id: order.restaurant_id });
-      setOnlinePaymentAvailable(!!hasPayment);
-    } catch (error) {
-      console.error('Error checking payment availability:', error);
-    } finally {
-      setCheckingPayment(false);
     }
   };
 
@@ -268,50 +114,22 @@ export default function OrderDetail() {
     setConfirmingPayment(true);
 
     try {
-      if (paymentMethod === 'online') {
-        // Redirect to Yoco checkout
-        const { data: checkoutData, error: checkoutError } = await supabase.functions.invoke('create-yoco-checkout', {
-          body: { 
-            orderId: order.id,
-            successUrl: `${window.location.origin}/orders/${order.id}?payment=success`,
-            cancelUrl: `${window.location.origin}/orders/${order.id}?payment=cancelled`,
-            failureUrl: `${window.location.origin}/orders/${order.id}?payment=failed`,
-          }
+      const request = getOnArrivalPaymentConfirmationRequest(paymentMethod, order.id);
+      const { data: success, error } = await supabase.rpc(request.rpc, request.args);
+
+      if (error || !success) {
+        console.error('On-arrival payment confirmation error:', error);
+        toast({
+          title: "Error",
+          description: "Failed to confirm payment method. Please try again.",
+          variant: "destructive"
         });
-
-        if (checkoutError || checkoutData?.error) {
-          toast({
-            title: "Payment setup failed",
-            description: checkoutData?.error || "Could not initiate online payment. Please try again.",
-            variant: "destructive"
-          });
-          setConfirmingPayment(false);
-          return;
-        }
-
-        // Redirect to Yoco payment page
-        window.location.href = checkoutData.checkoutUrl;
-        return;
       } else {
-        // Cash on delivery - use SECURITY DEFINER RPC for reliable update
-        const { data: success, error } = await supabase
-          .rpc('confirm_cod_payment', { p_order_id: order.id });
-
-        if (error || !success) {
-          console.error('COD confirmation error:', error);
-          toast({
-            title: "Error",
-            description: "Failed to confirm payment method. Please try again.",
-            variant: "destructive"
-          });
-        } else {
-          // Immediately update local state so UI reflects the change
-          setOrder((prev: any) => ({ ...prev, payment_method: 'cash', payment_confirmed: true }));
-          toast({
-            title: "Payment method confirmed",
-            description: "You'll pay cash when your order arrives."
-          });
-        }
+        setOrder((prev: any) => ({ ...prev, payment_method: request.storedMethod, payment_confirmed: true }));
+        toast({
+          title: "Payment method confirmed",
+          description: `Pay ${request.label} when your order arrives or when you collect it.`,
+        });
       }
     } catch (error) {
       console.error('Error confirming payment:', error);
@@ -404,17 +222,6 @@ export default function OrderDetail() {
               </p>
             </div>
           )}
-        {/* Payment Processing Indicator - only show when awaiting and not yet confirmed */}
-          {awaitingPaymentConfirmation && !order.payment_confirmed && order.status === 'confirmed' && (
-            <div className="mt-4 bg-amber-50 border border-amber-200 rounded-lg p-3 flex items-center gap-3">
-              <Loader2 className="w-5 h-5 animate-spin text-amber-600" />
-              <div>
-                <p className="text-sm font-medium text-amber-800">Payment processing...</p>
-                <p className="text-xs text-amber-600">This usually takes a few seconds</p>
-              </div>
-            </div>
-          )}
-          
           {/* Payment Confirmed Indicator - show when payment is confirmed for online orders */}
           {order.payment_confirmed && order.payment_method === 'online' && (order.status === 'confirmed' || order.status === 'preparing') && (
             <div className="mt-4 bg-green-50 border border-green-200 rounded-lg p-3 flex items-center gap-2">
@@ -474,37 +281,25 @@ export default function OrderDetail() {
               Great news! The restaurant has confirmed your order. Please select how you'd like to pay.
             </p>
             
-            {checkingPayment ? (
-              <div className="flex items-center gap-2 text-muted-foreground py-4">
-                <Loader2 className="w-4 h-4 animate-spin" />
-                <span className="text-sm">Checking payment options...</span>
-              </div>
-            ) : (
-              <>
-                <PaymentMethodSelector 
-                  value={paymentMethod} 
-                  onChange={setPaymentMethod}
-                  onlinePaymentAvailable={onlinePaymentAvailable}
-                />
-                
-                <Button 
-                  className="w-full mt-4 btn-primary h-12"
-                  onClick={handleConfirmPayment}
-                  disabled={confirmingPayment}
-                >
-                  {confirmingPayment ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin mr-2" />
-                      Processing...
-                    </>
-                  ) : paymentMethod === 'online' ? (
-                    'Pay Now'
-                  ) : (
-                    'Confirm Cash only'
-                  )}
-                </Button>
-              </>
-            )}
+            <PaymentMethodSelector
+              value={paymentMethod}
+              onChange={setPaymentMethod}
+            />
+
+            <Button
+              className="w-full mt-4 btn-primary h-12"
+              onClick={handleConfirmPayment}
+              disabled={confirmingPayment}
+            >
+              {confirmingPayment ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                  Confirming...
+                </>
+              ) : (
+                `Confirm ${paymentMethod === 'card' ? 'Card (swipe/tap)' : 'Cash'}`
+              )}
+            </Button>
           </div>
         )}
 
@@ -586,7 +381,7 @@ export default function OrderDetail() {
             </p>
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <Banknote size={16} />
-              <span>Payment: {order.payment_confirmed ? (order.payment_method === 'cash' ? 'Cash only' : 'Paid Online') : 'Pending selection'}</span>
+              <span>Payment: {order.payment_confirmed ? (order.payment_method === 'cash' ? 'Cash or Card (swipe/tap)' : 'Paid Online') : 'Pending selection'}</span>
             </div>
           </div>
         </div>
