@@ -135,7 +135,7 @@ export default function Index() {
       {/* Operating Status Banner */}
       {!statusLoading && (
         <div
-          className="relative py-1 px-2 text-xs font-medium transition-all duration-300 animate-slide-down border-b border-black/20"
+          className="relative py-3 px-4 text-sm font-medium transition-all duration-300 animate-slide-down border-b border-black/20"
           style={{
             backgroundImage: `url(${africanPattern})`,
             backgroundRepeat: 'repeat',
@@ -146,28 +146,28 @@ export default function Index() {
             "absolute inset-0 pointer-events-none",
             isOpen ? "bg-black/30" : "bg-black/55"
           )} />
-          <div className="container mx-auto relative grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-1.5 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
-            <div className="min-w-0 whitespace-nowrap text-[8px] leading-none text-white sm:col-start-1 sm:row-start-1 sm:text-[9px]">
-              Powered By Mozk Solutions (pty) ltd
-            </div>
-            <div className="flex items-center justify-center gap-0.5 px-1 py-[3px] rounded-full bg-black/40 backdrop-blur-sm text-white sm:col-start-2 sm:row-start-1 sm:gap-1 sm:px-2 sm:py-1">
+          <div className="container mx-auto relative grid grid-cols-2 items-center gap-x-3 gap-y-2 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+            <div className="col-span-2 col-start-1 row-start-1 flex items-center justify-center gap-2 px-3 py-1 rounded-full bg-black/40 backdrop-blur-sm text-white sm:col-span-1 sm:col-start-2">
               <div className={cn(
-                "w-1 h-1 rounded-full animate-pulse shrink-0 sm:w-1.5 sm:h-1.5",
+                "w-2 h-2 rounded-full animate-pulse",
                 isOpen ? "bg-success" : "bg-muted-foreground"
               )} />
-              <Clock className="w-2.5 h-2.5 shrink-0 sm:w-3 sm:h-3" />
-              <span className="whitespace-nowrap text-[9px] font-semibold leading-none sm:text-[10px]">
+              <Clock className="w-4 h-4" />
+              <span className="font-semibold">
                 {unavailable ? 'Checking store connection…' : isOpen ? "We're open" : "Closed for orders"}
               </span>
             </div>
-            <div className="flex justify-end sm:col-start-3 sm:row-start-1">
+            <div className="col-start-1 row-start-2 min-w-0 break-words text-xs leading-tight text-white sm:col-start-1 sm:row-start-1">
+              Powered By Mozk Solutions (pty) ltd
+            </div>
+            <div className="col-start-2 row-start-2 flex justify-end sm:col-start-3 sm:row-start-1">
               <img
                 src={proudlySaLogo}
                 alt="Proudly South African"
-                width={24}
-                height={24}
+                width={40}
+                height={40}
                 loading="lazy"
-                className="h-5 w-5 sm:h-7 sm:w-7 object-contain drop-shadow-md"
+                className="h-9 w-9 md:h-10 md:w-10 object-contain drop-shadow-md"
               />
             </div>
           </div>
