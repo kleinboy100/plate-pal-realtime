@@ -135,7 +135,7 @@ export default function Index() {
       {/* Operating Status Banner */}
       {!statusLoading && (
         <div
-          className="relative py-1 px-2 text-xs font-medium transition-all duration-300 animate-slide-down border-b border-black/20"
+          className="relative py-2 px-2 text-xs font-medium transition-all duration-300 animate-slide-down border-b border-black/20"
           style={{
             backgroundImage: `url(${africanPattern})`,
             backgroundRepeat: 'repeat',
@@ -146,11 +146,12 @@ export default function Index() {
             "absolute inset-0 pointer-events-none",
             isOpen ? "bg-black/30" : "bg-black/55"
           )} />
-          <div className="container mx-auto relative grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-1.5 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
-            <div className="min-w-0 whitespace-nowrap text-[8px] leading-none text-white sm:col-start-1 sm:row-start-1 sm:text-[9px]">
-              Powered By Mozk Solutions (pty) ltd
+          <div className="container mx-auto relative grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5">
+            <div className="min-w-0 text-[8px] leading-[1.15] text-white sm:text-[9px]">
+              <span className="block whitespace-nowrap">Powered By</span>
+              <span className="block whitespace-nowrap">Mozk Solutions (pty) ltd</span>
             </div>
-            <div className="flex items-center justify-center gap-0.5 px-1 py-[3px] rounded-full bg-black/40 backdrop-blur-sm text-white sm:col-start-2 sm:row-start-1 sm:gap-1 sm:px-2 sm:py-1">
+            <div className="flex items-center justify-center gap-0.5 px-1 py-[3px] rounded-full bg-black/40 backdrop-blur-sm text-white sm:gap-1 sm:px-2 sm:py-1">
               <div className={cn(
                 "w-1 h-1 rounded-full animate-pulse shrink-0 sm:w-1.5 sm:h-1.5",
                 isOpen ? "bg-success" : "bg-muted-foreground"
@@ -160,7 +161,7 @@ export default function Index() {
                 {unavailable ? 'Checking store connection…' : isOpen ? "We're open" : "Closed for orders"}
               </span>
             </div>
-            <div className="flex justify-end sm:col-start-3 sm:row-start-1">
+            <div className="flex justify-end">
               <img
                 src={proudlySaLogo}
                 alt="Proudly South African"
